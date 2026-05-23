@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Create New Post</h1>
+
+<div class="detail-box">
+
+    <div class="detail-content">
+
+        <form
+            method="post"
+            action="/posts"
+            enctype="multipart/form-data"
+        >
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <input
+                type="text"
+                name="imageUrl"
+                placeholder="Paste image URL from browser"
+            >
+
+            <!-- FILE UPLOAD SECTION -->
+
+            <div class="upload-box">
+
+                <p>Upload Image From Your Computer</p>
+
+                <br>
+
+                <input
+                    type="file"
+                    name="imageFile"
+                    accept="image/*"
+                >
+
+            </div>
+
+            <textarea
+                name="content"
+                rows="8"
+                placeholder="Write your content..."
+                required
+            ></textarea>
+
+            <button class="btn submitBtn">
+                Submit Post
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

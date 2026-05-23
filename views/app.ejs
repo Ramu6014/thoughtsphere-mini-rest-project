@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Posts</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1 class="main-heading">
+        ThoughtSphere
+    </h1>
+
+    <p class="tagline">
+        Share Thoughts • Inspire People • Express Ideas
+    </p>
+
+    <div class="container">
+
+        <% for(let post of posts){ %>
+
+            <div class="post">
+
+                <img src="<%= post.image %>" alt="post image">
+
+                <div class="post-content">
+
+                    <h2 class="username">
+                        @<%= post.username %>
+                    </h2>
+
+                    <p class="content">
+                        <%= post.content %>
+                    </p>
+
+                    <div class="btn-group">
+
+                        <!-- VIEW -->
+
+                        <a class="view-link" href="/posts/<%= post.id %>">
+
+                            <button class="btn viewBtn">
+                                View Details
+                            </button>
+
+                        </a>
+
+                        <!-- EDIT -->
+
+                        <a href="/posts/<%= post.id %>/edit">
+
+                            <button class="btn editBtn">
+                                Edit
+                            </button>
+
+                        </a>
+
+                        <!-- DELETE -->
+
+                        <form
+                            class="delete-form"
+                            method="post"
+                            action="/posts/<%= post.id %>?_method=DELETE"
+                        >
+
+                            <button class="btn delBtn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% } %>
+
+        <a href="/posts/new">
+
+            <button class="btn createBtn">
+                Create New Post
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- REALISTIC DUSTBIN -->
+
+    <div class="dustbin">
+
+        <div class="dustbin-lid"></div>
+
+        <div class="dustbin-body"></div>
+
+    </div>
+
+
+
+<script>
+
+    // PAGE TURN EFFECT
+
+    let links = document.querySelectorAll(".view-link");
+
+    links.forEach((link)=>{
+
+        link.addEventListener("click",(event)=>{
+
+            event.preventDefault();
+
+            let post = link.closest(".post");
+
+            post.classList.add("page-transition");
+
+            setTimeout(()=>{
+
+                window.location.href = link.href;
+
+            },700);
+
+        });
+
+    });
+
+
+
+    // DELETE EFFECT
+
+    const deleteForms = document.querySelectorAll(".delete-form");
+
+    const dustbin = document.querySelector(".dustbin");
+
+    const lid = document.querySelector(".dustbin-lid");
+
+
+    deleteForms.forEach((form)=>{
+
+        form.addEventListener("submit",(e)=>{
+
+            e.preventDefault();
+
+            const post = form.closest(".post");
+
+
+
+            // SHOW BIN
+
+            dustbin.classList.add("showDustbin");
+
+
+
+            // OPEN LID
+
+            setTimeout(()=>{
+
+                lid.classList.add("openLid");
+
+            },300);
+
+
+
+            // SHAKE
+
+            post.classList.add("shakeDelete");
+
+
+
+            // FALL INTO BIN
+
+            setTimeout(()=>{
+
+                post.classList.add("fallIntoBin");
+
+            },800);
+
+
+
+            // CLOSE LID
+
+            setTimeout(()=>{
+
+                lid.classList.remove("openLid");
+
+            },1700);
+
+
+
+            // HIDE BIN
+
+            setTimeout(()=>{
+
+                dustbin.classList.remove("showDustbin");
+
+            },2300);
+
+
+
+            // DELETE FINALLY
+
+            setTimeout(()=>{
+
+                form.submit();
+
+            },2500);
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

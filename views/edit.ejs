@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Edit Post</h1>
+
+<div class="detail-box">
+
+    <img src="<%= post.image %>" alt="post image">
+
+    <div class="detail-content">
+
+        <h2 class="username">
+            @<%= post.username %>
+        </h2>
+
+        <form
+            method="post"
+            action="/posts/<%= post.id %>?_method=PATCH"
+            enctype="multipart/form-data"
+        >
+
+            <!-- IMAGE URL INPUT -->
+
+            <input
+                type="text"
+                name="imageUrl"
+                placeholder="Paste new image URL"
+                value="<%= post.image %>"
+            >
+
+            <!-- FILE UPLOAD -->
+
+            <div class="upload-box">
+
+                <p>Upload New Image From Computer</p>
+
+                <br>
+
+                <input
+                    type="file"
+                    name="imageFile"
+                    accept="image/*"
+                >
+
+            </div>
+
+            <!-- CONTENT -->
+
+            <textarea
+                name="content"
+                rows="8"
+            ><%= post.content %></textarea>
+
+            <!-- BUTTON -->
+
+            <button class="btn submitBtn">
+                Update Post
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Details</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>Post Details</h1>
+
+    <div class="detail-box">
+
+        <img src="<%= post.image %>">
+
+        <div class="detail-content">
+
+            <p class="postId">
+                Post ID : <%= post.id %>
+            </p>
+
+            <h2 class="username">
+                @<%= post.username %>
+            </h2>
+
+            <p class="content">
+                <%= post.content %>
+            </p>
+
+            <a href="/posts">
+                <button class="btn viewBtn">
+                    Back to Posts
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
