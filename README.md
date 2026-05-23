@@ -35,7 +35,7 @@ The main purpose of this project is to understand RESTful routing, CRUD operatio
 
 ### Home Page
 
-![Home Page](./screenshots/main.png)
+![Home Page](./screenshots/home.png)
 
 ### Create Post Page
 
